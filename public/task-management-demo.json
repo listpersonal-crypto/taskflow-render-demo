@@ -1,0 +1,557 @@
+{
+  "app": {
+    "name": "TaskFlow | Operations Management",
+    "version": "1.0.0",
+    "environment": "demo",
+    "description": "Role-based task allocation, execution, verification and reporting.",
+    "theme": {
+      "primary": "#17365D",
+      "accent": "#0F6B78",
+      "background": "#F4F7FB",
+      "font": "Inter"
+    },
+    "demo_notice": "All names, phone numbers, device identifiers and records below are fictional demo data."
+  },
+  "locations": [
+    {
+      "id": "BLR",
+      "name": "Bengaluru",
+      "timezone": "Asia/Kolkata"
+    },
+    {
+      "id": "AMD",
+      "name": "Ahmedabad",
+      "timezone": "Asia/Kolkata"
+    }
+  ],
+  "roles": [
+    {
+      "id": "ADMIN",
+      "name": "Admin",
+      "scope": "All locations"
+    },
+    {
+      "id": "SUPERVISOR",
+      "name": "Supervisor",
+      "scope": "Assigned location"
+    },
+    {
+      "id": "TEAM_LEADER",
+      "name": "Team Leader",
+      "scope": "Assigned team"
+    },
+    {
+      "id": "EMPLOYEE",
+      "name": "Employee",
+      "scope": "Own tasks"
+    }
+  ],
+  "dashboard_views": {
+    "ADMIN": [
+      "total_tasks",
+      "pending_tasks",
+      "overdue_tasks",
+      "closed_tasks",
+      "active_users",
+      "location_performance"
+    ],
+    "SUPERVISOR": [
+      "location_progress",
+      "team_leader_progress",
+      "team_activity",
+      "pending_tasks",
+      "overdue_tasks"
+    ],
+    "TEAM_LEADER": [
+      "employee_tasks",
+      "employee_activity",
+      "workload",
+      "due_dates",
+      "submissions_for_review"
+    ],
+    "EMPLOYEE": [
+      "my_tasks",
+      "my_due_dates",
+      "my_submissions",
+      "my_completed_tasks"
+    ]
+  },
+  "employee_fields": [
+    {
+      "key": "employee_id",
+      "label": "Employee ID",
+      "required": true
+    },
+    {
+      "key": "employee_name",
+      "label": "Employee Name",
+      "required": true
+    },
+    {
+      "key": "location_id",
+      "label": "Location / Zone",
+      "required": true
+    },
+    {
+      "key": "phonebox_number",
+      "label": "PhoneBox Number",
+      "required": false
+    },
+    {
+      "key": "mobile_number",
+      "label": "Mobile Number",
+      "required": false
+    },
+    {
+      "key": "device_identifier",
+      "label": "Phone Wallpaper / Device Identifier",
+      "required": false
+    },
+    {
+      "key": "login_email",
+      "label": "Login Gmail ID",
+      "required": true
+    },
+    {
+      "key": "activity_status",
+      "label": "Active / Inactive",
+      "required": true
+    }
+  ],
+  "activity_rules": {
+    "active": "Activity within the last 2 working days.",
+    "inactive": "No activity for 3 or more working days.",
+    "track_events": [
+      "login",
+      "task_acceptance",
+      "task_update",
+      "evidence_submission"
+    ]
+  },
+  "task_statuses": [
+    {
+      "id": "NEW",
+      "label": "New",
+      "meaning": "No prior task-history record for this employee and Task ID."
+    },
+    {
+      "id": "ASSIGNED",
+      "label": "Assigned",
+      "meaning": "Allocated and awaiting acceptance or work."
+    },
+    {
+      "id": "IN_PROGRESS",
+      "label": "In Progress",
+      "meaning": "Accepted and being worked on."
+    },
+    {
+      "id": "SUBMITTED",
+      "label": "Submitted for Review",
+      "meaning": "Employee submitted completion details and evidence."
+    },
+    {
+      "id": "RETURNED",
+      "label": "Returned for Correction",
+      "meaning": "Team Leader requested corrections; task remains open."
+    },
+    {
+      "id": "COMPLETED",
+      "label": "Completed",
+      "meaning": "Approved and closed."
+    },
+    {
+      "id": "BLOCKED",
+      "label": "Previously Used / Blocked",
+      "meaning": "Employee has already received this Task ID; do not reassign."
+    }
+  ],
+  "task_templates": [
+    {
+      "task_id": "T001",
+      "name": "Product Amazon Ordering",
+      "category": "Shopping",
+      "workflow_id": "WF_AMAZON",
+      "active": true
+    },
+    {
+      "task_id": "T002",
+      "name": "Google Business Profile Review / Audit",
+      "category": "Review",
+      "workflow_id": "WF_GOOGLE",
+      "active": true
+    },
+    {
+      "task_id": "T003",
+      "name": "Instagram / Facebook / YouTube Activity",
+      "category": "Social Media",
+      "workflow_id": "WF_SOCIAL",
+      "active": true
+    },
+    {
+      "task_id": "T004",
+      "name": "Website Visit",
+      "category": "Website",
+      "workflow_id": "WF_WEBSITE",
+      "active": true
+    }
+  ],
+  "workflows": [
+    {
+      "id": "WF_STANDARD",
+      "name": "Standard Task Lifecycle",
+      "steps": [
+        {
+          "actor": "Supervisor",
+          "action": "Create or generate task and share with Team Leader"
+        },
+        {
+          "actor": "Team Leader",
+          "action": "Assign task to an eligible employee"
+        },
+        {
+          "actor": "Employee",
+          "action": "Accept task and start work"
+        },
+        {
+          "actor": "Employee",
+          "action": "Complete task and submit supporting proof"
+        },
+        {
+          "actor": "Team Leader",
+          "action": "Review submission; approve or return for correction"
+        },
+        {
+          "actor": "System",
+          "action": "Close task after approval"
+        },
+        {
+          "actor": "Supervisor",
+          "action": "Monitor progress on dashboard"
+        }
+      ]
+    },
+    {
+      "id": "WF_AMAZON",
+      "name": "Amazon Product Order",
+      "steps": [
+        {
+          "actor": "Supervisor",
+          "action": "Create Amazon order task"
+        },
+        {
+          "actor": "Team Leader",
+          "action": "Assign employee"
+        },
+        {
+          "actor": "Employee",
+          "action": "Accept task and place order"
+        },
+        {
+          "actor": "Employee",
+          "action": "Update delivery status"
+        },
+        {
+          "actor": "Employee",
+          "action": "Submit internal completion report and order evidence"
+        },
+        {
+          "actor": "Team Leader",
+          "action": "Review and approve report"
+        },
+        {
+          "actor": "System",
+          "action": "Close task"
+        }
+      ],
+      "compliance": "Do not require a public review or positive rating as a condition of task completion or reward. Any public review must be genuine, eligible and voluntary."
+    },
+    {
+      "id": "WF_GOOGLE",
+      "name": "Google Business Profile",
+      "steps": [
+        {
+          "actor": "Supervisor",
+          "action": "Create profile task"
+        },
+        {
+          "actor": "Team Leader",
+          "action": "Assign employee"
+        },
+        {
+          "actor": "Employee",
+          "action": "Accept and review specified profile"
+        },
+        {
+          "actor": "Employee",
+          "action": "Evaluate based on genuine personal experience, where applicable"
+        },
+        {
+          "actor": "Employee",
+          "action": "Submit internal audit report, or an honest review only if eligible and willing"
+        },
+        {
+          "actor": "Team Leader",
+          "action": "Verify report"
+        },
+        {
+          "actor": "System",
+          "action": "Close after approval"
+        }
+      ],
+      "compliance": "Do not fabricate reviews, require positive ratings, or reward public reviews. Provide an internal audit alternative."
+    },
+    {
+      "id": "WF_SOCIAL",
+      "name": "Instagram / Facebook / YouTube",
+      "steps": [
+        {
+          "actor": "Supervisor",
+          "action": "Create platform task"
+        },
+        {
+          "actor": "Team Leader",
+          "action": "Assign employee"
+        },
+        {
+          "actor": "Employee",
+          "action": "Accept task and open specified profile, page, channel or content"
+        },
+        {
+          "actor": "Employee",
+          "action": "Complete content audit, research or genuine voluntary feedback"
+        },
+        {
+          "actor": "Employee",
+          "action": "Submit internal report and evidence"
+        },
+        {
+          "actor": "Team Leader",
+          "action": "Verify report"
+        },
+        {
+          "actor": "System",
+          "action": "Close after approval"
+        }
+      ],
+      "compliance": "Do not require or reward artificial views, likes, follows, subscriptions, comments or shares. Engagement must be genuine and voluntary."
+    },
+    {
+      "id": "WF_WEBSITE",
+      "name": "Website Visit",
+      "steps": [
+        {
+          "actor": "Supervisor",
+          "action": "Create website visit task"
+        },
+        {
+          "actor": "Team Leader",
+          "action": "Assign employee"
+        },
+        {
+          "actor": "Employee",
+          "action": "Accept and visit specified website"
+        },
+        {
+          "actor": "Employee",
+          "action": "Complete assigned usability check, review or information audit"
+        },
+        {
+          "actor": "Employee",
+          "action": "Submit findings and evidence"
+        },
+        {
+          "actor": "Team Leader",
+          "action": "Verify and approve"
+        },
+        {
+          "actor": "System",
+          "action": "Close task"
+        }
+      ]
+    }
+  ],
+  "demo_users": [
+    {
+      "employee_id": "EMP-BLR-001",
+      "name": "Aarav Mehta",
+      "role": "EMPLOYEE",
+      "location_id": "BLR",
+      "team_leader_id": "TL-BLR-01",
+      "phonebox_number": "PB-BLR-01",
+      "mobile_number": "+91-90000-10001",
+      "device_identifier": "BLR-DEVICE-01",
+      "login_email": "aarav.demo@example.com",
+      "activity_status": "ACTIVE"
+    },
+    {
+      "employee_id": "EMP-BLR-002",
+      "name": "Diya Shah",
+      "role": "EMPLOYEE",
+      "location_id": "BLR",
+      "team_leader_id": "TL-BLR-01",
+      "phonebox_number": "PB-BLR-02",
+      "mobile_number": "+91-90000-10002",
+      "device_identifier": "BLR-DEVICE-02",
+      "login_email": "diya.demo@example.com",
+      "activity_status": "ACTIVE"
+    },
+    {
+      "employee_id": "EMP-BLR-003",
+      "name": "Kabir Rao",
+      "role": "EMPLOYEE",
+      "location_id": "BLR",
+      "team_leader_id": "TL-BLR-01",
+      "phonebox_number": "PB-BLR-03",
+      "mobile_number": "+91-90000-10003",
+      "device_identifier": "BLR-DEVICE-03",
+      "login_email": "kabir.demo@example.com",
+      "activity_status": "INACTIVE"
+    },
+    {
+      "employee_id": "EMP-AMD-001",
+      "name": "Anaya Patel",
+      "role": "EMPLOYEE",
+      "location_id": "AMD",
+      "team_leader_id": "TL-AMD-01",
+      "phonebox_number": "PB-AMD-01",
+      "mobile_number": "+91-90000-20001",
+      "device_identifier": "AMD-DEVICE-01",
+      "login_email": "anaya.demo@example.com",
+      "activity_status": "ACTIVE"
+    },
+    {
+      "employee_id": "EMP-AMD-002",
+      "name": "Reyansh Desai",
+      "role": "EMPLOYEE",
+      "location_id": "AMD",
+      "team_leader_id": "TL-AMD-01",
+      "phonebox_number": "PB-AMD-02",
+      "mobile_number": "+91-90000-20002",
+      "device_identifier": "AMD-DEVICE-02",
+      "login_email": "reyansh.demo@example.com",
+      "activity_status": "ACTIVE"
+    }
+  ],
+  "demo_task_history": [
+    {
+      "history_id": "H-0001",
+      "employee_id": "EMP-BLR-001",
+      "task_id": "T001",
+      "status": "COMPLETED",
+      "assigned_at": "2026-12-18T09:00:00+05:30",
+      "completed_at": "2026-12-19T16:30:00+05:30"
+    },
+    {
+      "history_id": "H-0002",
+      "employee_id": "EMP-BLR-001",
+      "task_id": "T002",
+      "status": "ASSIGNED",
+      "assigned_at": "2026-12-24T10:00:00+05:30",
+      "completed_at": null
+    },
+    {
+      "history_id": "H-0003",
+      "employee_id": "EMP-BLR-002",
+      "task_id": "T001",
+      "status": "IN_PROGRESS",
+      "assigned_at": "2026-12-24T11:00:00+05:30",
+      "completed_at": null
+    },
+    {
+      "history_id": "H-0004",
+      "employee_id": "EMP-AMD-001",
+      "task_id": "T003",
+      "status": "COMPLETED",
+      "assigned_at": "2026-12-17T09:00:00+05:30",
+      "completed_at": "2026-12-18T15:00:00+05:30"
+    }
+  ],
+  "assignment_rules": {
+    "duplicate_scope": "PER_EMPLOYEE_AND_TASK",
+    "unique_key": [
+      "employee_id",
+      "task_id"
+    ],
+    "block_if_history_exists": true,
+    "history_statuses_that_block_reassignment": [
+      "ASSIGNED",
+      "IN_PROGRESS",
+      "SUBMITTED",
+      "RETURNED",
+      "COMPLETED"
+    ],
+    "allow_same_task_for_different_employees": true,
+    "require_location_match": true,
+    "show_device_fields": [
+      "phonebox_number",
+      "mobile_number",
+      "device_identifier"
+    ],
+    "database_constraint_example": "UNIQUE (employee_id, task_id)",
+    "note": "Check eligibility in the UI and enforce the same rule in the database to prevent race-condition duplicates."
+  },
+  "demo_assignment_preview": {
+    "task_id": "T001",
+    "required_location_id": "BLR",
+    "eligible_employee_ids": [
+      "EMP-BLR-003"
+    ],
+    "excluded": [
+      {
+        "employee_id": "EMP-BLR-001",
+        "reason": "T001 already completed by this employee."
+      },
+      {
+        "employee_id": "EMP-BLR-002",
+        "reason": "T001 is already in progress for this employee."
+      },
+      {
+        "employee_id": "EMP-AMD-001",
+        "reason": "Employee belongs to Ahmedabad, not the required Bengaluru location."
+      }
+    ],
+    "note": "Illustrative preview only. Recalculate from live records at assignment time."
+  },
+  "notifications": [
+    {
+      "event": "TASK_ASSIGNED",
+      "channel": [
+        "IN_APP",
+        "MOBILE_PUSH"
+      ],
+      "recipient": "Assigned employee"
+    },
+    {
+      "event": "TASK_RETURNED",
+      "channel": [
+        "IN_APP",
+        "MOBILE_PUSH"
+      ],
+      "recipient": "Assigned employee"
+    },
+    {
+      "event": "TASK_APPROVED",
+      "channel": [
+        "IN_APP"
+      ],
+      "recipient": "Employee and Team Leader"
+    }
+  ],
+  "audit_log_fields": [
+    "event_id",
+    "task_id",
+    "employee_id",
+    "actor_id",
+    "event_type",
+    "old_status",
+    "new_status",
+    "timestamp",
+    "comment"
+  ],
+  "render_deployment": {
+    "file_role": "Demo data and configuration for a frontend dashboard",
+    "suggested_filename": "task-management-demo.json",
+    "important": "JSON by itself is not a web application or interactive dashboard. Deploy a frontend as a Render Static Site and load this JSON from the frontend. Add a backend and database for real login, permissions, persistent updates and secure employee records.",
+    "security": "Do not publish real employee names, phone numbers, Gmail addresses, credentials or other private data in a public JSON file."
+  }
+}
